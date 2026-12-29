@@ -1,4 +1,4 @@
-# Darwin
+# Linux
 
 The Build-Scripts should work out-of-the-box for modern Linux. Once you run the setup recipes you should be able to build most programs with the scripts.
 
