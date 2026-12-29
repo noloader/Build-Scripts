@@ -6,7 +6,7 @@
 # us to cover more platforms, like Ubuntu 4 and Fedora 1.
 # The old platforms lack a C++11 compiler.
 
-PATCHELF_VER=0.14.3
+PATCHELF_VER=0.19.3
 PATCHELF_TAR=${PATCHELF_VER}.tar.gz
 PATCHELF_DIR=patchelf-${PATCHELF_VER}
 PKG_NAME=patchelf
