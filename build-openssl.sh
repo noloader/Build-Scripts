@@ -48,7 +48,7 @@ else
     PERL_MIN=0
 fi
 
-# Trim stray decimal points resent in old Perl
+# Trim stray decimal points present in old Perl
 PERL_MAJ=$(echo "${PERL_MAJ}" | awk -F '.' '{print $1}')
 PERL_MIN=$(echo "${PERL_MIN}" | awk -F '.' '{print $1}')
 
@@ -63,6 +63,18 @@ then
         echo "Failed to build OpenSSL 1.0.2"
         exit 1
     fi
+
+elif [[ "$PERL_MAJ" -gt 5 || ("$PERL_MAJ" -eq 5 && "$PERL_MIN" -gt 24) ]]
+then
+
+    printf "\nFound PERL_MAJ=%d, PERL_MIN=%d, using OpenSSL 3.5.10\n" "${PERL_MAJ}" "${PERL_MIN}"
+
+    if ! ./build-openssl-3.5.sh
+    then
+        echo "Failed to build OpenSSL 3.5.10"
+        exit 1
+    fi
+
 else
 
     printf "\nFound PERL_MAJ=%d, PERL_MIN=%d, using OpenSSL 1.1.1\n" "${PERL_MAJ}" "${PERL_MIN}"
