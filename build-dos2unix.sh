@@ -3,7 +3,7 @@
 # Written and placed in public domain by Jeffrey Walton
 # This script builds dos2unix from sources.
 
-DOS2UNIX_VER=7.4.1
+DOS2UNIX_VER=7.5.8
 DOS2UNIX_TAR=dos2unix-${DOS2UNIX_VER}.tar.gz
 DOS2UNIX_DIR=dos2unix-${DOS2UNIX_VER}
 PKG_NAME=dos2unix
@@ -59,16 +59,17 @@ echo "************************"
 echo ""
 echo "dos2unix ${DOS2UNIX_VER}..."
 
-if ! "${WGET}" -q -O "$DOS2UNIX_TAR" --ca-certificate="${LETS_ENCRYPT_ROOT}" \
-     "https://waterlan.home.xs4all.nl/dos2unix/$DOS2UNIX_TAR"
+# https://downloads.sourceforge.net/project/dos2unix/dos2unix/7.5.8/dos2unix-7.5.8.tar.gz
+if ! "${WGET}" -q -O "${DOS2UNIX_TAR}" --ca-certificate="${LETS_ENCRYPT_ROOT}" \
+     "https://downloads.sourceforge.net/project/dos2unix/dos2unix/${DOS2UNIX_VER}/${DOS2UNIX_TAR}"
 then
     echo "Failed to download dos2unix"
     exit 1
 fi
 
-rm -rf "$DOS2UNIX_DIR" &>/dev/null
-gzip -d < "$DOS2UNIX_TAR" | tar xf -
-cd "$DOS2UNIX_DIR" || exit 1
+rm -rf "${DOS2UNIX_DIR}" &>/dev/null
+gzip -d < "${DOS2UNIX_TAR}" | tar xf -
+cd "${DOS2UNIX_DIR}" || exit 1
 
 # Patches are created with 'diff -u' from the pkg root directory.
 if [[ -e ../patch/dos2unix.patch ]]; then
@@ -164,7 +165,7 @@ cd "${CURR_DIR}" || exit 1
 # Set to false to retain artifacts
 if true;
 then
-    ARTIFACTS=("$DOS2UNIX_TAR" "$DOS2UNIX_DIR")
+    ARTIFACTS=("${DOS2UNIX_TAR}" "${DOS2UNIX_DIR}")
     for artifact in "${ARTIFACTS[@]}"; do
         rm -rf "$artifact"
     done
