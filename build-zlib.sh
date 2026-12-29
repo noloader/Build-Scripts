@@ -3,7 +3,7 @@
 # Written and placed in public domain by Jeffrey Walton
 # This script builds zLib from sources.
 
-ZLIB_VER=1.3
+ZLIB_VER=1.4
 ZLIB_TAR=zlib-${ZLIB_VER}.tar.gz
 ZLIB_DIR=zlib-${ZLIB_VER}
 PKG_NAME=zlib
