@@ -3,8 +3,9 @@
 # Written and placed in public domain by Jeffrey Walton
 # This script builds LDNS from sources.
 
-LDNS_TAR=ldns-1.8.1.tar.gz
-LDNS_DIR=ldns-1.8.1
+LDNS_VER=1.9.2
+LDNS_TAR=ldns-${LDNS_VER}.tar.gz
+LDNS_DIR=ldns-${LDNS_VER}
 PKG_NAME=ldns
 
 ###############################################################################
