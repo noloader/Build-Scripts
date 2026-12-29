@@ -8,8 +8,8 @@
 # require Perl 5.24 or higher. If we have Perl 5.24 then
 # we can use OpenSSL 3.5.x.
 
-OPENSSL_MAJ=3.5.11
-OPENSSL_VER=3.5.11
+OPENSSL_MAJ=3.5.10
+OPENSSL_VER=3.5.10
 OPENSSL_TAR=openssl-${OPENSSL_VER}.tar.gz
 OPENSSL_DIR=openssl-${OPENSSL_VER}
 PKG_NAME=openssl
