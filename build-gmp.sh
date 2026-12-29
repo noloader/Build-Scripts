@@ -3,7 +3,7 @@
 # Written and placed in public domain by Jeffrey Walton
 # This script builds GMP from sources.
 
-GMP_VER=6.2.1
+GMP_VER=6.3.0
 GMP_TAR="gmp-${GMP_VER}.tar.bz2"
 GMP_DIR="gmp-${GMP_VER}"
 PKG_NAME=gmp
@@ -99,13 +99,13 @@ bash "${INSTX_TOPDIR}/fix-configure.sh"
 # Fix FreeBSD configure test
 if true; then
     file=configure
-    touch -a -m -r "$file" "$file.timestamp"
-    chmod a+w "$file"
-    sed 's/__builtin_clzl//g' "$file" > "$file.fixed"
-    mv "$file.fixed" "$file"
-    chmod a+x "$file"; chmod go-w "$file"
-    touch -a -m -r "$file.timestamp" "$file"
-    rm -f "$file.timestamp" "$file.fixed"
+    touch -a -m -r "${file}" "${file}.timestamp"
+    chmod a+w "${file}"
+    sed 's/__builtin_clzl//g' "${file}" > "${file}.fixed"
+    mv "${file}.fixed" "${file}"
+    chmod a+x "${file}"; chmod go-w "${file}"
+    touch -a -m -r "${file}.timestamp" "${file}"
+    rm -f "${file}.timestamp" "${file}.fixed"
 fi
 
 echo ""
