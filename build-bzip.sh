@@ -69,16 +69,16 @@ echo "****************************"
 echo ""
 echo "Bzip2 ${BZIP2_VER}..."
 
-if ! "${WGET}" -q -O "$BZIP2_TAR" \
-     "ftp://sourceware.org/pub/bzip2/$BZIP2_TAR"
+if ! "${WGET}" -q -O "${BZIP2_TAR}" \
+     "ftp://sourceware.org/pub/bzip2/${BZIP2_TAR}"
 then
     echo "Failed to download Bzip"
     exit 1
 fi
 
-rm -rf "$BZIP2_DIR" &>/dev/null
-gzip -d < "$BZIP2_TAR" | tar xf -
-cd "$BZIP2_DIR" || exit 1
+rm -rf "${BZIP2_DIR}" &>/dev/null
+gzip -d < "${BZIP2_TAR}" | tar xf -
+cd "${BZIP2_DIR}" || exit 1
 
 # The Makefiles needed so much work it was easier to rewrite them.
 if [[ -e ../patch/bzip-makefiles.zip ]]; then
@@ -280,7 +280,7 @@ fi
     echo ""
     echo "Name: Bzip2"
     echo "Description: Bzip2 compression library"
-    echo "Version: $BZIP2_VER"
+    echo "Version: ${BZIP2_VER}"
     echo ""
     echo "Requires:"
     echo "Libs: -L\${libdir} -lbz2"
@@ -321,7 +321,7 @@ cd "${CURR_DIR}" || exit 1
 # Set to false to retain artifacts
 if true;
 then
-    ARTIFACTS=("$BZIP2_TAR" "$BZIP2_DIR")
+    ARTIFACTS=("${BZIP2_TAR}" "${BZIP2_DIR}")
     for artifact in "${ARTIFACTS[@]}"; do
         rm -rf "$artifact"
     done
