@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 
 # Written and placed in public domain by Jeffrey Walton
-# This script builds OpenSSL 1.1.1 from sources.
+# This script builds OpenSSL 3.5.x from sources.
 
-# This script is used to build OpenSSL 1.1.1 on new platforms
+# This script is used to build OpenSSL 3.5.x on new platforms
 # due to OpenSSL dependencies. Newer versions of OpenSSL
-# require Perl 5.10 or higher. If we have Perl 5.10 then
-# we can use OpenSSL 1.1.1.
+# require Perl 5.24 or higher. If we have Perl 5.24 then
+# we can use OpenSSL 3.5.x.
 
-OPENSSL_MAJ=3.5.10
-OPENSSL_VER=3.5.10
+OPENSSL_MAJ=3.5.11
+OPENSSL_VER=3.5.11
 OPENSSL_TAR=openssl-${OPENSSL_VER}.tar.gz
 OPENSSL_DIR=openssl-${OPENSSL_VER}
 PKG_NAME=openssl
