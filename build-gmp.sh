@@ -177,6 +177,18 @@ bash "${INSTX_TOPDIR}/fix-pkgconfig.sh"
 # Fix runpaths
 bash "${INSTX_TOPDIR}/fix-runpath.sh"
 
+# GMP links to the wrong library, if a down level version is installed in LIBDIR.
+if [[ -d ".libs" ]]
+then
+    tlib="$(basename ${DEF_LIBDIR})"
+
+    echo ""
+    echo "***********************"
+    echo "Creating link ${tlib} to .libs"
+    echo "***********************"
+    ln -s "./.libs/" "./${tlib}"
+fi
+
 echo ""
 echo "***********************"
 echo "Testing package"
