@@ -93,7 +93,7 @@ echo ""
 echo "OpenSSL ${OPENSSL_VER}..."
 
 if ! "${WGET}" -q -O "$OPENSSL_TAR" --ca-certificate="${LETS_ENCRYPT_ROOT}" \
-     "https://www.openssl.org/source/$OPENSSL_TAR"
+     "https://github.com/openssl/openssl/releases/download/openssl-${OPENSSL_VER}/${OPENSSL_TAR}"
 then
     echo "Failed to download OpenSSL"
     exit 1
